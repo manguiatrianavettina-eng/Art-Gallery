@@ -1,0 +1,1383 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LAKBAYAN | The People's Journey</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background-color: #F5E6D3;
+            font-family: Arial, sans-serif;
+            color: #4A2C16;
+            line-height: 1.7;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        /* NAVIGATION BAR */
+
+        .navbar {
+            background-color: transparent;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            box-sizing: border-box;
+            z-index: 1000;
+            transition: background-color 0.3s ease;
+        }
+
+        .navbar .logo {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        .navbar ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        .navbar ul li a:hover {
+            color: grey;
+        }
+
+        .navbar.scrolled {
+            background-color: #F5E6D3;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .navbar.scrolled .logo {
+            color: #4A2C16;
+        }
+
+        .navbar.scrolled ul li a {
+            color: #4A2C16;
+        }
+
+        .navbar.scrolled ul li a:hover {
+            color: #964B00;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 620px;
+            display: flex;
+            align-items: center;
+            padding: 100px 8% 80px;
+            background:
+                linear-gradient(
+                    rgba(40, 24, 12, 0.72),
+                    rgba(40, 24, 12, 0.72)
+                ),
+                url("https://commons.wikimedia.org/wiki/Special:FilePath/Lakbayan_2017_Protest_in_front_of_University_of_Santo_Tomas.jpg?width=1600");
+            background-size: cover;
+            background-position: center;
+            color: #FFF7EB;
+        }
+
+        .hero-content {
+            max-width: 850px;
+        }
+
+        .hero-label {
+            letter-spacing: 4px;
+            font-size: 13px;
+            text-transform: uppercase;
+            color: #E5BD85;
+        }
+
+        .hero h1 {
+            font-size: clamp(50px, 9vw, 100px);
+            line-height: 1;
+            margin: 20px 0;
+            letter-spacing: 5px;
+        }
+
+        .hero h2 {
+            font-size: clamp(20px, 3vw, 30px);
+            font-weight: normal;
+            margin-bottom: 25px;
+        }
+
+        .hero p {
+            max-width: 650px;
+            font-size: 17px;
+            color: #F5E6D3;
+        }
+
+        .hero-button {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 13px 25px;
+            background-color: #D6A66A;
+            color: #4A2C16;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 3px;
+            transition: 0.3s;
+        }
+
+        .hero-button:hover {
+            background-color: #F5E6D3;
+            transform: translateY(-3px);
+        }
+
+        /* GENERAL SECTIONS */
+
+        section {
+            padding: 80px 8%;
+        }
+
+        .section-label {
+            color: #9B6735;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .section-title {
+            font-size: clamp(30px, 4vw, 48px);
+            line-height: 1.2;
+            margin: 10px 0 25px;
+        }
+
+        .section-intro {
+            max-width: 800px;
+            font-size: 17px;
+        }
+
+        .divider {
+            width: 70px;
+            height: 4px;
+            background-color: #B98247;
+            margin: 25px 0;
+        }
+
+        /* ABOUT */
+
+        .about-section {
+            background-color: #FFF8EF;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 430px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .image-caption {
+            font-size: 12px;
+            color: #80664E;
+            margin-top: 10px;
+        }
+
+        .image-caption a {
+            color: #80664E;
+        }
+
+        .quote {
+            border-left: 4px solid #B98247;
+            padding: 15px 25px;
+            margin: 30px 0;
+            font-size: 20px;
+            font-style: italic;
+            background-color: #F5E6D3;
+        }
+
+        /* FACTS */
+
+        .facts-section {
+            background-color: #E8D3B8;
+            padding-top: 45px;
+            padding-bottom: 45px;
+        }
+
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            text-align: center;
+        }
+
+        .fact h3 {
+            font-size: 35px;
+            margin: 0;
+            color: #6D3E1C;
+        }
+
+        .fact p {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+
+        /* HISTORY */
+
+        .history-section {
+            background-color: #F5E6D3;
+        }
+
+        .timeline {
+            max-width: 950px;
+            margin: 50px auto 0;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 120px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background-color: #B98247;
+        }
+
+        .timeline-item {
+            display: grid;
+            grid-template-columns: 100px 1fr;
+            gap: 45px;
+            margin-bottom: 45px;
+            position: relative;
+        }
+
+        .timeline-year {
+            text-align: right;
+            font-size: 22px;
+            font-weight: bold;
+            color: #8B552A;
+        }
+
+        .timeline-content {
+            background-color: #FFF8EF;
+            padding: 25px 30px;
+            border-radius: 5px;
+            box-shadow: 0 4px 12px rgba(74, 44, 22, 0.07);
+        }
+
+        .timeline-content::before {
+            content: "";
+            position: absolute;
+            left: 113px;
+            top: 9px;
+            width: 17px;
+            height: 17px;
+            background-color: #B98247;
+            border: 4px solid #F5E6D3;
+            border-radius: 50%;
+        }
+
+        .timeline-content h3 {
+            margin-top: 0;
+            font-size: 22px;
+        }
+
+        .timeline-content p {
+            margin-bottom: 0;
+        }
+
+        /* DESTINATIONS */
+
+        .destinations-section {
+            background-color: #4A2C16;
+            color: #F5E6D3;
+        }
+
+        .destinations-section .section-label {
+            color: #D6A66A;
+        }
+
+        .destinations-section .divider {
+            background-color: #D6A66A;
+        }
+
+        .destination-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .destination-card {
+            padding: 30px;
+            border: 1px solid rgba(245, 230, 211, 0.25);
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .destination-card:hover {
+            background-color: #654126;
+            transform: translateY(-5px);
+        }
+
+        .destination-card .number {
+            color: #D6A66A;
+            font-size: 35px;
+            font-weight: bold;
+        }
+
+        .destination-card h3 {
+            font-size: 21px;
+        }
+
+        .destination-card p {
+            color: #E8D3B8;
+            font-size: 15px;
+        }
+
+        /* PEOPLE */
+
+        .people-section {
+            background-color: #FFF8EF;
+        }
+
+        .people-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .people-card {
+            background-color: #F5E6D3;
+            padding: 30px;
+            border-radius: 5px;
+        }
+
+        .people-card h3 {
+            margin-top: 0;
+            font-size: 21px;
+        }
+
+        .people-card p {
+            font-size: 15px;
+        }
+
+        /* CULTURE */
+
+        .culture-section {
+            background-color: #E8D3B8;
+        }
+
+        .culture-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 45px;
+            align-items: center;
+        }
+
+        .culture-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .culture-list {
+            padding-left: 20px;
+        }
+
+        .culture-list li {
+            margin-bottom: 15px;
+        }
+
+        /* EXHIBITIONS */
+
+        .gallery-section {
+            background-color: #F5E6D3;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .gallery-card {
+            background-color: #FFF8EF;
+            padding: 15px;
+            border-radius: 5px;
+            box-shadow: 0 4px 12px rgba(74, 44, 22, 0.07);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .gallery-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 3px;
+        }
+
+        .gallery-card h3 {
+            margin-bottom: 5px;
+        }
+
+        .gallery-card p {
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .read-more {
+            display: inline-block;
+            margin-top: auto;
+            padding-top: 15px;
+            color: #8B552A;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .read-more:hover {
+            text-decoration: underline;
+        }
+
+        /* RESOURCES */
+
+        .resources-section {
+            background-color: #FFF8EF;
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .resource-card {
+            border: 1px solid #D9C2A5;
+            padding: 25px;
+            border-radius: 5px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .resource-card h3 {
+            margin-top: 0;
+        }
+
+        .resource-card p {
+            font-size: 14px;
+        }
+
+        .resource-card a {
+            display: inline-block;
+            margin-top: 15px;
+            color: #8B552A;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .resource-card a:hover {
+            text-decoration: underline;
+        }
+
+        /* CLOSING */
+
+        .closing-section {
+            background-color: #E8D3B8;
+            text-align: center;
+        }
+
+        .closing-section p {
+            max-width: 750px;
+            margin: 20px auto;
+            font-size: 18px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background-color: #4A2C16;
+            color: #F5E6D3;
+            padding: 35px 8%;
+            text-align: center;
+        }
+
+        footer p {
+            margin: 5px 0;
+            font-size: 13px;
+        }
+
+        footer a {
+            color: #D6A66A;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+            .about-grid,
+            .culture-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .destination-grid,
+            .people-grid,
+            .resources-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-image img,
+            .culture-image img {
+                height: 350px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 650px) {
+            .navbar {
+                padding: 15px 5%;
+            }
+
+            .navbar .logo {
+                font-size: 21px;
+            }
+
+            .navbar ul {
+                gap: 12px;
+            }
+
+            .navbar ul li a {
+                font-size: 12px;
+            }
+
+            .hero {
+                min-height: 520px;
+                padding: 100px 7% 60px;
+            }
+
+            section {
+                padding: 60px 7%;
+            }
+
+            .facts-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .timeline::before {
+                left: 75px;
+            }
+
+            .timeline-item {
+                grid-template-columns: 60px 1fr;
+                gap: 30px;
+            }
+
+            .timeline-year {
+                font-size: 17px;
+            }
+
+            .timeline-content {
+                padding: 20px;
+            }
+
+            .timeline-content::before {
+                left: 68px;
+            }
+
+            .destination-grid,
+            .people-grid,
+            .gallery-grid,
+            .resources-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-card img {
+                height: 260px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .navbar {
+                padding: 12px 4%;
+            }
+
+            .navbar .logo {
+                font-size: 18px;
+                letter-spacing: 1px;
+            }
+
+            .navbar ul {
+                gap: 8px;
+            }
+
+            .navbar ul li a {
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">LAKBAYAN</a>
+
+        <ul>
+            <li><a href="Arts Website.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+        </ul>
+    </nav>
+
+    <!-- HOME -->
+
+    <header class="hero" id="home">
+        <div class="hero-content">
+            <p class="hero-label">A journey through Philippine history</p>
+
+            <h1>LAKBAYAN</h1>
+
+            <h2>The People's Journey</h2>
+
+            <p>
+                From the communities of the countryside to the streets
+                of the capital, Lakbayan carries the stories, struggles,
+                and voices of people who journey together to make their
+                concerns heard.
+            </p>
+
+            <a href="#about" class="hero-button">Explore the Journey ↓</a>
+        </div>
+    </header>
+
+    <!-- ABOUT -->
+
+    <section class="about-section" id="about">
+        <div class="about-grid">
+
+            <div>
+                <p class="section-label">01 / About Lakbayan</p>
+
+                <h2 class="section-title">
+                    More than a journey.
+                    A journey with a purpose.
+                </h2>
+
+                <div class="divider"></div>
+
+                <p>
+                    The word <strong>Lakbayan</strong> comes from Filipino
+                    words associated with traveling and the nation.
+                    It is commonly used to describe a people's journey
+                    or caravan.
+                </p>
+
+                <p>
+                    In Philippine history, Lakbayan has been used as
+                    a form of collective action. People from different
+                    communities travel together, often from rural areas
+                    to cities, to bring attention to social, political,
+                    economic, and cultural concerns.
+                </p>
+
+                <p>
+                    These journeys are not only about reaching a
+                    destination. They are also about sharing experiences,
+                    building connections, and making voices from distant
+                    communities visible to a wider public.
+                </p>
+
+                <div class="quote">
+                    A journey becomes meaningful when the people who
+                    travel together carry a common purpose.
+                </div>
+            </div>
+
+            <div class="about-image">
+                <img
+                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Lakbayan_2017_Protest_in_front_of_University_of_Santo_Tomas.jpg?width=1200"
+                    alt="Lakbayan participants gathered in Manila">
+
+                <p class="image-caption">
+                    Lakbayan 2017 in front of the University of Santo Tomas.
+                    Photo by Ryomaandres,
+                    <a href="https://commons.wikimedia.org/wiki/File:Lakbayan_2017_Protest_in_front_of_University_of_Santo_Tomas.jpg"
+                       target="_blank" rel="noopener">
+                        Wikimedia Commons
+                    </a>.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FACTS -->
+
+    <section class="facts-section">
+        <div class="facts-grid">
+
+            <div class="fact">
+                <h3>1984</h3>
+                <p>A landmark Lakbayan for freedom</p>
+            </div>
+
+            <div class="fact">
+                <h3>1980s</h3>
+                <p>Caravans and marches during dictatorship</p>
+            </div>
+
+            <div class="fact">
+                <h3>2010s</h3>
+                <p>Continued journeys for community concerns</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- HISTORY -->
+
+    <section class="history-section" id="history">
+        <p class="section-label">02 / Historical timeline</p>
+
+        <h2 class="section-title">The History of Lakbayan</h2>
+
+        <div class="divider"></div>
+
+        <p class="section-intro">
+            Lakbayan developed through different historical moments.
+            Its meaning and purpose have reflected the concerns of
+            the people who organized and joined each journey.
+        </p>
+
+        <div class="timeline">
+
+            <div class="timeline-item">
+                <div class="timeline-year">1970s</div>
+
+                <div class="timeline-content">
+                    <h3>Protest and Collective Action</h3>
+
+                    <p>
+                        During the period of political unrest and the
+                        Marcos dictatorship, Filipino activists and
+                        people's organizations used marches, gatherings,
+                        and other forms of collective action to express
+                        opposition and demand social change.
+                    </p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-year">1984</div>
+
+                <div class="timeline-content">
+                    <h3>Lakad ng Bayan para sa Kalayaan</h3>
+
+                    <p>
+                        One significant historical Lakbayan event was
+                        the Lakad ng Bayan para sa Kalayaan, held from
+                        March 1 to March 7, 1984.
+                    </p>
+
+                    <p>
+                        Participants from different areas journeyed
+                        toward Manila during the Marcos dictatorship.
+                        The march expressed opposition to the political
+                        situation and demands for freedom and democracy.
+                    </p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-year">2010</div>
+
+                <div class="timeline-content">
+                    <h3>Caravans for Land and Local Struggles</h3>
+
+                    <p>
+                        A nationwide peasant caravan highlighted
+                        land struggles and concerns about policies
+                        affecting land ownership and the rights of
+                        rural communities.
+                    </p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-year">2012</div>
+
+                <div class="timeline-content">
+                    <h3>Manilakbayan of Mindanao</h3>
+
+                    <p>
+                        A caravan from Mindanao brought attention
+                        to attacks against farmers and environmental
+                        defenders, as well as concerns of communities
+                        affected by mining and land disputes.
+                    </p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-year">2014–2015</div>
+
+                <div class="timeline-content">
+                    <h3>Human Rights and Displacement</h3>
+
+                    <p>
+                        Lakbayan journeys continued to raise concerns
+                        about human rights, food security, militarization,
+                        and the displacement of Indigenous communities.
+                    </p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-year">2016</div>
+
+                <div class="timeline-content">
+                    <h3>Lakbayan ng Pambansang Minorya</h3>
+
+                    <p>
+                        Indigenous peoples and Moro communities
+                        traveled to Manila to call attention to their
+                        concerns, including ancestral land,
+                        self-determination, and peace.
+                    </p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-year">2017</div>
+
+                <div class="timeline-content">
+                    <h3>Lakbayan 2017: Kampuhan sa Diliman</h3>
+
+                    <p>
+                        Participants from different parts of the
+                        Philippines joined the caravan. Many gathered
+                        at UP Diliman, where they established a camp
+                        known as Sitio Sandugo.
+                    </p>
+
+                    <p>
+                        The camp became a place for discussions,
+                        cultural presentations, community sharing,
+                        and activities that brought their concerns
+                        to students and the public.
+                    </p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-year">2023</div>
+
+                <div class="timeline-content">
+                    <h3>Voices of Resistance</h3>
+
+                    <p>
+                        The exhibition Lakbayan: Voices of Resistance
+                        from the Philippines presented archival protest
+                        music and materials documenting decades of
+                        Filipino resistance.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- DESTINATIONS -->
+
+    <section class="destinations-section" id="destinations">
+        <p class="section-label">03 / Why people journey</p>
+
+        <h2 class="section-title">The Purpose of Lakbayan</h2>
+
+        <div class="divider"></div>
+
+        <p class="section-intro">
+            Each Lakbayan has its own context and demands.
+            However, many share the goal of bringing community
+            concerns into public discussion.
+        </p>
+
+        <div class="destination-grid">
+
+            <div class="destination-card">
+                <div class="number">01</div>
+
+                <h3>To Make Voices Heard</h3>
+
+                <p>
+                    Lakbayan brings people from communities far
+                    from the capital to places where their concerns
+                    can reach a wider audience.
+                </p>
+            </div>
+
+            <div class="destination-card">
+                <div class="number">02</div>
+
+                <h3>To Build Solidarity</h3>
+
+                <p>
+                    People from different backgrounds meet,
+                    exchange experiences, and recognize concerns
+                    that they may share.
+                </p>
+            </div>
+
+            <div class="destination-card">
+                <div class="number">03</div>
+
+                <h3>To Demand Change</h3>
+
+                <p>
+                    Participants present calls related to their
+                    specific situations, including land, rights,
+                    livelihood, peace, and social justice.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PEOPLE -->
+
+    <section class="people-section">
+        <p class="section-label">04 / The people behind the journey</p>
+
+        <h2 class="section-title">Who are the Lakbayanis?</h2>
+
+        <div class="divider"></div>
+
+        <p class="section-intro">
+            Lakbayanis are the people who take part in a Lakbayan.
+            Depending on the particular caravan, participants may
+            come from different communities and sectors.
+        </p>
+
+        <div class="people-grid">
+
+            <div class="people-card">
+                <h3>Farmers and Rural Communities</h3>
+
+                <p>
+                    Farmers and rural residents have joined caravans
+                    to bring attention to land, livelihood, and
+                    agricultural concerns.
+                </p>
+            </div>
+
+            <div class="people-card">
+                <h3>Indigenous Peoples</h3>
+
+                <p>
+                    Indigenous communities have participated
+                    in Lakbayan to share concerns about ancestral
+                    domains, cultural rights, education, and
+                    the protection of their communities.
+                </p>
+            </div>
+
+            <div class="people-card">
+                <h3>Moro Communities</h3>
+
+                <p>
+                    Moro participants have joined journeys
+                    to bring attention to their experiences,
+                    self-determination, peace, and community rights.
+                </p>
+            </div>
+
+            <div class="people-card">
+                <h3>Workers</h3>
+
+                <p>
+                    Workers and labor groups have participated
+                    in collective actions connected to wages,
+                    working conditions, and livelihood.
+                </p>
+            </div>
+
+            <div class="people-card">
+                <h3>Students and Youth</h3>
+
+                <p>
+                    Students and young people have welcomed
+                    caravans, joined cultural activities,
+                    and helped share the stories of participants.
+                </p>
+            </div>
+
+            <div class="people-card">
+                <h3>Artists and Supporters</h3>
+
+                <p>
+                    Artists, cultural workers, educators,
+                    and other supporters have contributed
+                    through music, documentation, and
+                    community activities.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CULTURE -->
+
+    <section class="culture-section">
+        <div class="culture-grid">
+
+            <div class="culture-image">
+                <img
+                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Lakbayan_2017_Kampuhan_sa_Diliman.jpg?width=1200"
+                    alt="Lakbayan 2017 community camp at UP Diliman">
+
+                <p class="image-caption">
+                    Lakbayan 2017 Kampuhan sa Diliman.
+                    View more photographs on
+                    <a href="https://commons.wikimedia.org/wiki/Category:Lakbayan_ng_Pambansang_Minorya"
+                       target="_blank" rel="noopener">
+                        Wikimedia Commons
+                    </a>.
+                </p>
+            </div>
+
+            <div>
+                <p class="section-label">05 / Culture and community</p>
+
+                <h2 class="section-title">
+                    Stories, Music, and Shared Experiences
+                </h2>
+
+                <div class="divider"></div>
+
+                <p>
+                    Lakbayan is also a cultural experience.
+                    Along the journey, participants and supporters
+                    may share songs, performances, discussions,
+                    and stories about their communities.
+                </p>
+
+                <ul class="culture-list">
+                    <li>
+                        <strong>Music:</strong> Songs can express
+                        hope, resistance, and the experiences
+                        of ordinary people.
+                    </li>
+
+                    <li>
+                        <strong>Storytelling:</strong> Participants
+                        share personal and community experiences
+                        with people they meet.
+                    </li>
+
+                    <li>
+                        <strong>Cultural presentations:</strong>
+                        Communities share their traditions,
+                        performances, and cultural identity.
+                    </li>
+
+                    <li>
+                        <strong>Kampuhan:</strong> A camp or gathering
+                        space can serve as a place for learning,
+                        community interaction, and activities.
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+
+    <section class="gallery-section" id="gallery">
+        <p class="section-label">06 / Featured exhibitions</p>
+
+        <h2 class="section-title">Explore the Exhibitions</h2>
+
+        <div class="divider"></div>
+
+        <p class="section-intro">
+            Continue exploring the stories, images, and ideas
+            connected to Lakbayan through the three exhibitions
+            featured on this website.
+        </p>
+
+        <div class="gallery-grid">
+
+            <div class="gallery-card">
+                <a href="exhibition1.html">
+                    <img src="news_1.jpg" alt="Exhibition 1">
+                </a>
+
+                <h3>The Nation Looks to the Youth as Its Hope for the Future</h3>
+
+                <p>
+                    Explore the first exhibition and its
+                    featured story.
+                </p>
+
+                <a href="exhibition1.html" class="read-more">
+                    Read More →
+                </a>
+            </div>
+
+            <div class="gallery-card">
+                <a href="exhibition2.html">
+                    <img src="news_2.jpg" alt="Exhibition 2">
+                </a>
+
+                <h3>Youth Voices Rise Amid Doubts and Criticism</h3>
+
+                <p>
+                    Discover another perspective on the
+                    stories and experiences of the people.
+                </p>
+
+                <a href="exhibition2.html" class="read-more">
+                    Read More →
+                </a>
+            </div>
+
+            <div class="gallery-card">
+                <a href="exhibition3.html">
+                    <img src="news_3.jpg" alt="Exhibition 3">
+                </a>
+
+                <h3>Young Filipinos Take Action Beyond the Promise of Tomorrow</h3>
+
+                <p>
+                    Continue the journey through the
+                    third exhibition.
+                </p>
+
+                <a href="exhibition3.html" class="read-more">
+                    Read More →
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- RESOURCES -->
+
+    <section class="resources-section">
+        <p class="section-label">07 / Learn more</p>
+
+        <h2 class="section-title">Explore Other Resources</h2>
+
+        <div class="divider"></div>
+
+        <p class="section-intro">
+            Continue learning about Lakbayan through historical
+            articles, academic materials, photographs, and
+            institutional resources.
+        </p>
+
+        <div class="resources-grid">
+
+            <div class="resource-card">
+                <div>
+                    <h3>UP Diliman</h3>
+
+                    <p>
+                        Read about Lakbayan 2017 and the
+                        cultural program Hugpungan, featuring
+                        participants from different communities.
+                    </p>
+                </div>
+
+                <a href="https://upd.edu.ph/hugpungan-lakbayan-2017-in-song/"
+                   target="_blank" rel="noopener">
+                    Read the article →
+                </a>
+            </div>
+
+            <div class="resource-card">
+                <div>
+                    <h3>SAVVY Contemporary</h3>
+
+                    <p>
+                        Explore the 2023 exhibition
+                        Lakbayan: Voices of Resistance from
+                        the Philippines and its archival
+                        materials on protest music.
+                    </p>
+                </div>
+
+                <a href="https://savvy-contemporary.com/en/projects/2023/lakbayan/"
+                   target="_blank" rel="noopener">
+                    Explore the exhibition →
+                </a>
+            </div>
+
+            <div class="resource-card">
+                <div>
+                    <h3>Wikimedia Commons</h3>
+
+                    <p>
+                        Browse photographs documenting
+                        Lakbayan ng Pambansang Minorya
+                        and related historical events.
+                    </p>
+                </div>
+
+                <a href="https://commons.wikimedia.org/wiki/Category:Lakbayan_ng_Pambansang_Minorya"
+                   target="_blank" rel="noopener">
+                    View photographs →
+                </a>
+            </div>
+
+            <div class="resource-card">
+                <div>
+                    <h3>Philippine Social Science Council</h3>
+
+                    <p>
+                        Read academic materials about
+                        people's organizations and collective
+                        action in the Philippines.
+                    </p>
+                </div>
+
+                <a href="https://pssc.org.ph/"
+                   target="_blank" rel="noopener">
+                    Visit the website →
+                </a>
+            </div>
+
+            <div class="resource-card">
+                <div>
+                    <h3>Plaridel Journal</h3>
+
+                    <p>
+                        Explore academic writing about
+                        Philippine media, documentation,
+                        and historical Lakbayan footage.
+                    </p>
+                </div>
+
+                <a href="https://www.plarideljournal.org/"
+                   target="_blank" rel="noopener">
+                    Visit the journal →
+                </a>
+            </div>
+
+            <div class="resource-card">
+                <div>
+                    <h3>Philstar.com</h3>
+
+                    <p>
+                        Read a report about Lakbayan
+                        and the public discussion
+                        surrounding Indigenous peoples'
+                        issues in 2020.
+                    </p>
+                </div>
+
+                <a href="https://www.philstar.com/headlines/2020/11/06/2055026/lakbayan-held-highlight-ip-issues-not-recruit-rebels-sandugo"
+                   target="_blank" rel="noopener">
+                    Read the news article →
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CLOSING -->
+
+    <section class="closing-section">
+        <p class="section-label">The journey continues</p>
+
+        <h2 class="section-title">Every Journey Carries a Story</h2>
+
+        <div class="divider" style="margin: 25px auto;"></div>
+
+        <p>
+            Lakbayan reminds us that history is not only found
+            in books, monuments, and important dates. It is
+            also carried by people who travel, speak, remember,
+            and share their experiences.
+        </p>
+
+        <p>
+            Every step tells a story. Every voice carries
+            a memory. And every journey leaves something
+            for the next generation to understand.
+        </p>
+
+        <a href="#home" class="hero-button">
+            Back to the Beginning ↑
+        </a>
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+        <p><strong>LAKBAYAN | The People's Journey</strong></p>
+
+        <p>A digital historical information website</p>
+
+        <p>
+            Images and external resources belong to their
+            respective authors and publishers.
+        </p>
+
+        <p>© 2026 LAKBAYAN</p>
+    </footer>
+
+    <!-- NAVIGATION SCROLL EFFECT -->
+
+    <script>
+        window.addEventListener("scroll", function() {
+            const navbar = document.querySelector(".navbar");
+
+            if (window.scrollY > 50) {
+                navbar.classList.add("scrolled");
+            } else {
+                navbar.classList.remove("scrolled");
+            }
+        });
+    </script>
+
+</body>
+</html>
